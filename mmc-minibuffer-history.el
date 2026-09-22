@@ -5,7 +5,7 @@
 (unless emacs-21
   (defun delete-minibuffer-contents()
     ""
-					;(erase-buffer)
+                                        ;(erase-buffer)
     (delete-region
      (progn
        ;; fixme: emacs 24:
@@ -61,8 +61,8 @@
        ))
 (when nil
   (lookup-key minibuffer-local-completion-map
-	      ;;my-minibuffer-local-completion-map
-	      "\C-p")
+              ;;my-minibuffer-local-completion-map
+              "\C-p")
   )
 ; (defvar ring-history ())
 
@@ -81,8 +81,8 @@
   (modify-frame-parameters
    frame
    (list (cons 'recent-buffer-ring
-	       (clone-ring
-		(frame-parameter previous-frame 'recent-buffer-ring)))))
+               (clone-ring
+                (frame-parameter previous-frame 'recent-buffer-ring)))))
   ;;(unless running-xemacs
 
   ;;(modify-frame-parameters (selected-frame) 'recent-buffer-ring)
@@ -180,7 +180,7 @@ I got tired of having the shared ring. FIXME: history ??"
   "notify the change to my memory/ring, we keep the LRU thing"
   ;; Now insert the ....
   (let ((current-ring (recent-buffer-ring))
-	(buffer       (buffer-name (current-buffer))))
+        (buffer       (buffer-name (current-buffer))))
     (ring-to-head current-ring buffer))) ; was ring-lru ...
 
 
@@ -190,12 +190,12 @@ I got tired of having the shared ring. FIXME: history ??"
   (interactive)
   (prune-dead-buffers-from-ring)
   (let ((ring (recent-buffer-ring))
-	buffer )
+        buffer )
     (with-output-to-temp-buffer "*ring*"
-	(cl-loop for index from 0 to (1- (ring-length ring)) by 1
-	      do
-	      (princ (format "%d %s\n" index
-			     (ring-ref ring index)) )))))
+        (cl-loop for index from 0 to (1- (ring-length ring)) by 1
+              do
+              (princ (format "%d %s\n" index
+                             (ring-ref ring index)) )))))
 
 (eval-when-compile
   (require 'cl))
@@ -203,12 +203,12 @@ I got tired of having the shared ring. FIXME: history ??"
 (defun prune-dead-buffers-from-ring ()
   "delete from the `recent-buffer-ring' those elements which are dead buffers"
   (let ((ring (recent-buffer-ring))
-	buffer)
+        buffer)
     (cl-loop for index from 0 below (ring-length ring) by 1
-	  do
-	  (setq buffer (ring-ref ring index))
-	  (unless (buffer-live-p (get-buffer buffer))
-	  (ring-remove ring index)))))
+          do
+          (setq buffer (ring-ref ring index))
+          (unless (buffer-live-p (get-buffer buffer))
+          (ring-remove ring index)))))
 
 
 

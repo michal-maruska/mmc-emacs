@@ -36,10 +36,10 @@
   "get the previous element, and move the pointer"
   (when ring
     (if (= (symbol-value ring-position-symbol)  (1- (ring-length ring)))
-	(error "End of history; no next item"))
+        (error "End of history; no next item"))
     (set ring-position-symbol
-	 (ring-plus1 (symbol-value ring-position-symbol)
-		     (ring-length ring)))
+         (ring-plus1 (symbol-value ring-position-symbol)
+                     (ring-length ring)))
     (unless (ring-empty-p ring)
       (ring-ref ring (symbol-value ring-position-symbol)))))
 
@@ -47,10 +47,10 @@
   "get the next element, and move the pointer"
   (when ring
     (if (= (symbol-value ring-position-symbol) 0)
-	(error "End of history; no next item"))
+        (error "End of history; no next item"))
     (set ring-position-symbol
-	 (ring-minus1 (symbol-value ring-position-symbol)
-		      (ring-length ring)))
+         (ring-minus1 (symbol-value ring-position-symbol)
+                      (ring-length ring)))
     (unless (ring-empty-p ring)
       (ring-ref ring (symbol-value ring-position-symbol)))))
 
@@ -62,7 +62,7 @@
 (defun copy-vector (from to)
   "we have 2 vectors: to MUST be longer= than FROM"
   (let ((index 0)
-	(size (length from)))
+        (size (length from)))
     (while (< index size)
       (aset to index (aref from index))
       (setq index (1+ index)))))
@@ -74,7 +74,7 @@
 (defun clone-ring (ring)
   "return a deep-copy of the RING"
   (let* ((length (length (ring-vector ring)))
-	 (vector (make-vector length nil)))
+         (vector (make-vector length nil)))
     (copy-vector (ring-vector ring) vector)
     (cons
      (ring-head ring)
@@ -86,8 +86,8 @@
   ""
   (ring-to-head ring object)
   ;; (setq starting-ring-position		; global var
-  ;; 	  (ring-plus1 starting-ring-position
-  ;; 		      (ring-length ring)))
+  ;;      (ring-plus1 starting-ring-position
+  ;;                  (ring-length ring)))
   )
 
 ;;; Test
