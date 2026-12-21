@@ -35,28 +35,6 @@
 ;;       "-*-lucidatypewriter-medium-r-normal-*-14-*-*-*-*-*-fontset-1"
 ;;       ))
 
-(overwrite-alist 'default-frame-alist
-  '((font . "fontset-2")
-    ;; what?
-    (top . 25)
-    ;;
-    (scroll-bar-width . 22)             ;12
-                                        ;(scroll-bar-background . "blue")
-                                        ;(scroll-bar-foreground . "red")
-    (scroll-bar-background . "red")
-                                        ;(scroll-bar-foreground . "green")
-
-    (left . 80)
-    (foreground-color . "Pink")         ;Red
-    (background-color . "Black")        ;   `'gray3
-
-    ;;
-    (scroll-bar-background . "red")
-    ;;"blue"
-    (scroll-bar-foreground . "white")
-
-    (color-mode . "dark")))
-
 (defun recalc-default-frame-alist ()
   "in the current! DISPLAY."
   (let* ((font ;"-*-lucidatypewriter-medium-r-normal-*-18-*-*-*-*-*-fontset-7"
