@@ -32,10 +32,9 @@
   )
 
 (defun under-x ()
-  (display-graphic-p)
+  ;;(display-graphic-p)
   (or (eq window-system 'x)
-      (eq initial-window-system 'x)
-      ))
+      (eq initial-window-system 'x)))
 
 (defun relax (&rest rest)
   "do nothing")
