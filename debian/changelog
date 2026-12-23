@@ -1,3 +1,10 @@
+mmc-emacs (2.18) unstable; urgency=medium
+
+  * init: invoke mmc-frame only after X is available -- *-init-hook
+  * squash! under-x: crucial functionality, but now changed at startup
+
+ -- Michal Maruska <mmaruska@gmail.com>  Wed, 23 Dec 2026 23:41:36 +0100
+
 mmc-emacs (2.17) unstable; urgency=medium
 
   * mmc-minibuffer: lexical, read-file-name & mmc-minibuffer-local...map
