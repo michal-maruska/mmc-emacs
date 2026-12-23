@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;;; (c) M. Maruska 1996-2017
 ;;; Simple functions, of general interest
 
@@ -49,7 +51,7 @@
     (error
      (message "error occured while loading %s, avoiding FAIL! %s"
               ,load-file-name
-              ,error-var) 't))))
+              ,error-var) t))))
 
 ;;
 (defun mapcar-nonil (function list)
