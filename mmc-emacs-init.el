@@ -16,7 +16,11 @@
 
 (require 'mmc-compile)
 
-(require 'mmc-frame)
+(if (under-x)
+    (add-hook 'before-init-hook
+      (lambda ()
+        (require 'mmc-frame))))
+
 (require 'mmc-region)
 (require 'mmc-syntax)
 (require 'mmc-minibuffer)
