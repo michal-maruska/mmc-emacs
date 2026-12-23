@@ -1,8 +1,6 @@
-;;; (c) 2001,2002   M. Maruska     licence:  GNU GPL v. 2
+;;; -*- lexical-binding: t -*-
 
-
-;; 2022:
-
+;;; (c) 2001,2002, 2022, 2026   M. Maruska     licence:  GNU GPL v. 2
 (require 'mmc-simple)
 
 ;; So I can keep minibuffer active, but switch temporarily to other window.
@@ -42,14 +40,10 @@
 
 ;;;   reading `filenames'
 ;; keymaps, which are used instead of the origianl ones:
-(defconst mmc-minibuffer-local-filename-map (make-sparse-keymap)
-  "my keymap used for reading `filenames'. Other keymaps inherit from it")
-
-;; Inherit & set 1 binding:
-(let ((map mmc-minibuffer-local-filename-map))
-  (set-keymap-parent map
-                     minibuffer-local-completion-map)
-  (define-key map [(meta ?m)] 'minibuffer-reset))
+(defvar-keymap mmc-minibuffer-local-filename-map
+  :doc "my keymap used for reading `filenames'. Other keymaps inherit from it"
+  :parent minibuffer-local-completion-map
+  "M-m" #'minibuffer-reset)
 
 ;;; functions which get called from inside the minibuffer, while reading filename:
 (when nil
@@ -95,29 +89,26 @@ I would need  these `fluid' variables: `guess' `dir' `initial'   see: `' "
 ;;; TODO     bookmarks  syntax-table, but see `my-syntax.el'
 ;;; I want to NEST various read-*   to arrive at the filename
 
-;; Activate the `mmc-minibuffer-local-filename-map' while reading
-;; filenames.
-;; And also allow executing commands afterwards.
-(defadvice read-file-name (around my-read-file-name activate)
-  ;; how to use a lexical-scope variable?
-  (let ((my-continue-command 't)
-        post-command
-        filename)
-    (while my-continue-command
-      (setq my-continue-command nil)
-      ;; (setq default (my-resolve-default table)
-      ;; my-buffer-alist (buffer-name-list))
-      (with-keymaps-switched*
-       'minibuffer-local-completion-map
-       mmc-minibuffer-local-filename-map
+(defvar mmc-post-command nil
+  "Form or command a minibuffer command wants run after `read-file-name' exits.
+Set by commands in `mmc-minibuffer-local-filename-map'.")
 
-       (setq filename (progn
-                        ;;prompt dir default-filename mustmatch initial))
-                        ad-do-it)))
-      ;; upon exit we can have some requested command to run:
-      (setq continue-command t)
-      '(if post-command
-           (eval-command-or-form post-command)))
+(define-advice read-file-name (:around (orig &rest args) my-read-file-name)
+  "Use `mmc-minibuffer-local-filename-map' while reading file names.
+Afterwards run any command requested via `mmc-post-command'."
+  (let ((mmc-post-command nil)          ; special => dynamic binding
+        filename)
+    (while
+        (progn
+          (setq mmc-post-command nil)
+          (with-keymaps-switched*
+           'minibuffer-local-completion-map
+           mmc-minibuffer-local-filename-map
+           (setq filename (apply orig args)))
+          ;; a minibuffer command may have asked for something to run:
+          (when mmc-post-command
+            (eval-command-or-form mmc-post-command)
+            t)))                        ; ...and then re-prompt
     filename))
 
 ;; (read-file-name "filename: ")
@@ -175,7 +166,7 @@ I would need  these `fluid' variables: `guess' `dir' `initial'   see: `' "
    (unless running-xemacs
      ;;(define-key item [(shift ? )] 'minibuffer-accept-default))
      (define-key item [(shift space)] 'minibuffer-accept-default)
-     (define-key item [?,] 'self-insert-command) ; minibuffer-insert-default
+     (define-key item [?,] 'self-insert-command)     ; minibuffer-insert-default
      (define-key item [(meta ?m)] 'minibuffer-reset) ;control
      ))
  ;; mmc: why not as symbols?
