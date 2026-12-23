@@ -1,6 +1,8 @@
 ;; -*-no-byte-compile: t; -*-
 
 (setq debug-on-error t)
+;; this provides the base: under-x etc:
+(require 'mmc-simple)
 ;; mmc:
 (require 'mmc-cli-options)
 ;; attention: this requires  url from w3. Gentoo declared it dead, and masks it!
