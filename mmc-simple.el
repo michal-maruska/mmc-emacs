@@ -30,8 +30,10 @@
   )
 
 (defun under-x ()
+  (display-graphic-p)
   (or (eq window-system 'x)
-      (eq window-system 'gtk)))
+      (eq initial-window-system 'x)
+      ))
 
 (defun relax (&rest rest)
   "do nothing")
